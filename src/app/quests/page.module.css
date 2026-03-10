@@ -1,0 +1,469 @@
+.page {
+    animation: fadeIn 0.4s ease;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+}
+
+.title {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.subtitle {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-1);
+}
+
+.createBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.createBtn:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Drag hint */
+.dragHint {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-accent);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-5);
+}
+
+/* Columns */
+.columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+.column {
+    min-height: 300px;
+    border-radius: var(--radius-lg);
+    transition: background var(--transition-fast), outline var(--transition-fast);
+    padding: var(--space-2);
+}
+
+.columnDragOver {
+    background: var(--color-primary-bg);
+    outline: 2px dashed var(--color-primary-light);
+    outline-offset: -2px;
+    border-radius: var(--radius-lg);
+}
+
+.colHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    padding: 0 var(--space-2);
+}
+
+.badge {
+    margin-left: auto;
+    background: var(--bg-input);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+}
+
+.questList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.questCard {
+    position: relative;
+    display: block;
+    padding: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--transition-fast);
+    animation: slideToLane 0.3s ease both;
+    box-shadow: var(--shadow-card);
+    cursor: grab;
+}
+
+.questCard:hover {
+    border-color: var(--border-medium);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
+}
+
+.questCard:active {
+    cursor: grabbing;
+}
+
+.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg) scale(0.98);
+    box-shadow: var(--shadow-lg);
+}
+
+.touchDragging {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-xl);
+    z-index: 100;
+    outline: 2px solid var(--color-primary);
+}
+
+.completedCard {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.completedCard:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+}
+
+.questTop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.diffBadge {
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 10px;
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.xpBadge {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    color: var(--color-xp);
+}
+
+.cardDelete {
+    padding: 4px;
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    opacity: 0;
+    transition: all var(--transition-fast);
+}
+
+.questCard:hover .cardDelete {
+    opacity: 1;
+}
+
+.cardDelete:hover {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.questLink {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.questTitle {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    margin-bottom: var(--space-1);
+}
+
+.questDesc {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+}
+
+.questProgressWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+}
+
+.questProgressBar {
+    flex: 1;
+    height: 5px;
+    background: var(--bg-input);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.questProgressFill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+    animation: progressFill 0.8s ease;
+}
+
+.questProgressText {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+}
+
+.questMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+}
+
+/* Drag handle */
+.dragHandle {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--border-medium);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.questCard:hover .dragHandle {
+    opacity: 0.6;
+}
+
+.emptyCol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-10);
+    color: var(--text-tertiary);
+    text-align: center;
+    font-size: var(--font-size-sm);
+    border: 2px dashed var(--border-light);
+    border-radius: var(--radius-lg);
+}
+
+/* Modal */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-modal-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: var(--space-4);
+    animation: fadeIn 0.2s ease;
+}
+
+.modal {
+    width: 100%;
+    max-width: 520px;
+    background: var(--bg-card);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    animation: fadeInScale 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--border-light);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.modalHeader h3 {
+    flex: 1;
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+}
+
+.closeBtn {
+    padding: var(--space-2);
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.closeBtn:hover {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+.modalBody {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.label {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.input {
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-input);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.input:focus {
+    border-color: var(--color-primary);
+    background: white;
+    box-shadow: var(--shadow-focus);
+}
+
+.textarea {
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-input);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    transition: all var(--transition-fast);
+}
+
+.textarea:focus {
+    border-color: var(--color-primary);
+    background: white;
+    box-shadow: var(--shadow-focus);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.diffGrid {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.diffBtn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg-input);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.diffBtn:hover {
+    border-color: var(--border-medium);
+}
+
+.diffActive {
+    border-color: transparent;
+}
+
+.submitBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin-top: var(--space-2);
+}
+
+.submitBtn:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+.submitBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1024px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .columns {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+    }
+
+    .modal {
+        margin: var(--space-4);
+        max-width: 100%;
+    }
+
+    .dragHint {
+        display: none;
+    }
+}

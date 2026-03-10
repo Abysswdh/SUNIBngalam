@@ -1,0 +1,338 @@
+.page {
+    animation: fadeIn 0.3s ease;
+    min-height: 60vh;
+}
+
+/* ── Lobby ── */
+.lobby {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-12) var(--space-6);
+}
+
+.lobbyIcon {
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+}
+
+.lobbyTitle {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: var(--space-2);
+}
+
+.lobbySub {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    max-width: 360px;
+    margin-bottom: var(--space-6);
+}
+
+.lobbyStats {
+    display: flex;
+    gap: var(--space-8);
+    margin-bottom: var(--space-6);
+}
+
+.lobbyStat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.lobbyStatNum {
+    font-size: var(--font-size-lg);
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.startBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    transition: background var(--transition-fast);
+}
+
+.startBtn:hover {
+    background: var(--color-primary-dark);
+}
+
+/* ── Matching ── */
+.matching {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    padding: var(--space-16) var(--space-6);
+}
+
+.matchPlayer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.matchVs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    color: var(--text-tertiary);
+}
+
+.vsIcon {
+    color: var(--color-primary);
+    animation: float 1.5s ease infinite;
+}
+
+.matchSpinner {
+    color: var(--text-tertiary);
+}
+
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+/* ── Battle HUD ── */
+.battleHud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-4);
+}
+
+.hudPlayer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.hudScore {
+    font-size: var(--font-size-lg);
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.hudCenter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.hudQ {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    font-weight: 600;
+}
+
+.hudTimer {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-bg);
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    font-size: var(--font-size-md);
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.timerDanger {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+    background: var(--color-danger-light);
+}
+
+/* ── Question ── */
+.questionCard {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    text-align: center;
+}
+
+.questionText {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-5);
+    line-height: 1.4;
+}
+
+.choiceGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+.choiceBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+}
+
+.choiceBtn:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-bg);
+}
+
+.choiceLabel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.choiceCorrect {
+    border-color: var(--color-success) !important;
+    background: var(--color-success-bg) !important;
+}
+
+.choiceCorrect .choiceLabel {
+    background: var(--color-success);
+    color: white;
+}
+
+.choiceWrong {
+    border-color: var(--color-danger) !important;
+    background: var(--color-danger-light) !important;
+}
+
+.choiceWrong .choiceLabel {
+    background: var(--color-danger);
+    color: white;
+}
+
+/* ── Summary ── */
+.summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
+}
+
+.resultBadge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+}
+
+.resultBadge h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+}
+
+.resultWin {
+    color: var(--color-xp);
+}
+
+.resultLose {
+    color: var(--text-tertiary);
+}
+
+.scoreBoard {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-4);
+}
+
+.scorePlayer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.scoreName {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.scoreNum {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+}
+
+.scoreDivider {
+    font-size: var(--font-size-lg);
+    color: var(--text-tertiary);
+}
+
+.xpReward {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-xp-bg);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--color-xp-dark);
+    margin-bottom: var(--space-6);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .choiceGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .lobbyStats {
+        gap: var(--space-5);
+    }
+
+    .matching {
+        gap: var(--space-5);
+        flex-wrap: wrap;
+    }
+}

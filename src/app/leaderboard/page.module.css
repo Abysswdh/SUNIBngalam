@@ -1,0 +1,213 @@
+.page {
+    animation: fadeIn 0.4s ease;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.title {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+}
+
+.subtitle {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-1);
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+}
+
+.tab {
+    padding: var(--space-2) var(--space-5);
+    background: var(--bg-input);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tab:hover {
+    background: var(--color-primary-bg);
+}
+
+.tabActive {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+/* Podium */
+.podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-4);
+}
+
+.podiumItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    animation: fadeInUp 0.5s ease both;
+}
+
+.podiumFirst {
+    transform: translateY(-16px);
+}
+
+.podiumAvatar {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+}
+
+.podiumMedal {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.podiumFirst .podiumAvatar {
+    width: 88px;
+    height: 88px;
+}
+
+.podiumName {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+}
+
+.podiumXP {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-xp-dark);
+}
+
+.podiumLevel {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+}
+
+/* Table */
+.table {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.tableHeader {
+    display: grid;
+    grid-template-columns: 60px 1fr 100px 80px 80px;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-input);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tableRow {
+    display: grid;
+    grid-template-columns: 60px 1fr 100px 80px 80px;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-light);
+    align-items: center;
+    font-size: var(--font-size-sm);
+    transition: background var(--transition-fast);
+}
+
+.tableRow:hover {
+    background: var(--color-primary-bg);
+}
+
+.tableRow:last-child {
+    border-bottom: none;
+}
+
+.rowYou {
+    background: var(--color-primary-bg) !important;
+    font-weight: 700;
+}
+
+.colRank {
+    display: flex;
+    align-items: center;
+}
+
+.rankNum {
+    font-weight: 700;
+    color: var(--text-tertiary);
+}
+
+.colUser {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 600;
+}
+
+.colXP {
+    font-weight: 700;
+    color: var(--color-xp-dark);
+}
+
+.colLevel {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.colStreak {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+@media (max-width: 640px) {
+
+    .tableHeader,
+    .tableRow {
+        grid-template-columns: 50px 1fr 80px 60px;
+    }
+
+    .colStreak {
+        display: none;
+    }
+
+    .podium {
+        gap: var(--space-4);
+    }
+}

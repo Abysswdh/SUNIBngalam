@@ -1,0 +1,257 @@
+.page {
+    animation: fadeIn 0.4s ease;
+    max-width: 700px;
+}
+
+.backBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    margin-bottom: var(--space-6);
+}
+
+.backBtn:hover {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+.questHeader {
+    margin-bottom: var(--space-8);
+}
+
+.questMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.diffBadge {
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.catBadge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+.completedBadge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-success);
+}
+
+.questTitle {
+    font-size: var(--font-size-3xl);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.questDesc {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin-top: var(--space-2);
+    line-height: 1.6;
+}
+
+/* Progress */
+.progressSection {
+    padding: var(--space-5);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-6);
+}
+
+.progressHeader {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+}
+
+.progressPercent {
+    color: var(--color-primary);
+}
+
+.progressBar {
+    height: 10px;
+    background: var(--bg-input);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: progressFill 0.8s ease;
+}
+
+.progressMeta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-3);
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+}
+
+.xpReward {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-xp-dark);
+    font-weight: 700;
+}
+
+/* Subtasks */
+.subtaskSection {
+    margin-bottom: var(--space-8);
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+}
+
+.subtaskList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.subtask {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: left;
+    width: 100%;
+}
+
+.subtask:hover {
+    background: var(--color-primary-bg);
+    border-color: var(--color-primary-light);
+}
+
+.subtaskDone {
+    opacity: 0.6;
+}
+
+.subtaskDone span {
+    text-decoration: line-through;
+}
+
+.checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.subtaskDone .checkbox {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: white;
+}
+
+/* Actions */
+.actions {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-light);
+}
+
+.deleteBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    background: transparent;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-full);
+    color: var(--color-danger);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.deleteBtn:hover {
+    background: var(--color-danger);
+    color: white;
+}
+
+/* Celebration */
+.celebration {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 300;
+    animation: fadeIn 0.3s ease;
+}
+
+.celebContent {
+    text-align: center;
+    padding: var(--space-10);
+    background: white;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: var(--color-xp-dark);
+}
+
+.celebContent h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 900;
+    margin: var(--space-4) 0 var(--space-2);
+    color: var(--text-primary);
+}
+
+.celebContent p {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}

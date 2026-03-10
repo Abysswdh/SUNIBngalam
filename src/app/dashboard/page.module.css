@@ -1,0 +1,483 @@
+.dashboard {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ── Greeting ── */
+.greeting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+}
+
+.greetText {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.nameHighlight {
+    color: var(--color-primary);
+}
+
+.greetSub {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.greetRight {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.dateBox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+}
+
+.customizeBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.customizeBtn:hover {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+/* ── Customize Panel ── */
+.customizePanel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    animation: fadeInDown 0.2s ease;
+}
+
+.customizeTitle {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.customizeGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.customizeItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-body);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.customizeItem:hover {
+    border-color: var(--border-medium);
+}
+
+.customizeActive {
+    background: var(--color-primary-bg);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.checkIcon {
+    color: var(--color-primary);
+}
+
+/* ── Widget Grid ── */
+.widgetGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+}
+
+.widget {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    transition: border-color var(--transition-fast);
+}
+
+.widget:hover {
+    border-color: var(--border-medium);
+}
+
+.widgetAccent {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.widgetAccent:hover {
+    border-color: var(--color-primary-dark) !important;
+}
+
+.widgetWide {
+    grid-column: span 2;
+}
+
+.wHead {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+}
+
+.wMeta {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--space-2);
+}
+
+.wAction {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-top: var(--space-2);
+    text-decoration: none;
+}
+
+.wAction:hover {
+    text-decoration: underline;
+}
+
+.viewAll {
+    margin-left: auto;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* ── Stat ── */
+.statBig {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.statNum {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.statUnit {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* ── Level ── */
+.levelRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.levelCircle {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.levelCircle svg {
+    width: 100%;
+    height: 100%;
+}
+
+.levelNum {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    font-weight: 800;
+}
+
+.levelInfo {
+    font-size: var(--font-size-xs);
+}
+
+.levelTitle {
+    display: block;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-bottom: 2px;
+}
+
+.levelXp {
+    display: block;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+
+.xpBarInline {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.xpFillInline {
+    height: 100%;
+    background: white;
+    border-radius: var(--radius-full);
+    transition: width 0.6s ease;
+}
+
+/* ── Bars ── */
+.barLarge {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-input);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.6s ease;
+}
+
+/* ── Quest list ── */
+.questList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.questItem {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    text-decoration: none;
+    transition: background var(--transition-fast);
+}
+
+.questItem:hover {
+    background: var(--border-light);
+}
+
+.questInfo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.questTitle {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.questXP {
+    font-size: var(--font-size-xs);
+    color: var(--color-xp);
+    font-weight: 700;
+}
+
+.questProgress {
+    width: 100%;
+    height: 3px;
+    background: var(--border-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.questFill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+}
+
+/* ── Notes ── */
+.noteList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.noteItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: background var(--transition-fast);
+}
+
+.noteItem:hover {
+    background: var(--bg-input);
+}
+
+.noteDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ── Quick Actions ── */
+.actionGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+}
+
+.actionBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.actionBtn:hover {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+/* ── Chart ── */
+.chart {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-end;
+    height: 80px;
+}
+
+.chartCol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+}
+
+.chartBarWrap {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.chartBar {
+    width: 100%;
+    border-radius: 3px;
+    animation: progressFill 0.6s ease;
+}
+
+.chartLabel {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+}
+
+/* ── Empty ── */
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-xs);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .widgetGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .widgetWide {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .widgetGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-2);
+    }
+
+    .widgetWide {
+        grid-column: span 2;
+    }
+
+    .greeting {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+
+    .greetText {
+        font-size: var(--font-size-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .widgetGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .widgetWide {
+        grid-column: span 1;
+    }
+}

@@ -1,0 +1,125 @@
+.topbar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-width);
+    right: 0;
+    height: var(--topbar-height);
+    background: rgba(245, 245, 243, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-6);
+    z-index: 90;
+}
+
+.sectionInfo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.sectionIcon {
+    color: var(--color-primary);
+}
+
+.sectionTitle {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.statItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.statValue {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+}
+
+.energyBar {
+    width: 40px;
+    height: 5px;
+    background: var(--bg-input);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.energyFill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+}
+
+.levelBadge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--color-primary-bg);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+}
+
+.levelNumber {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.xpBar {
+    width: 50px;
+    height: 4px;
+    background: rgba(108, 99, 255, 0.12);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.xpFill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+    animation: progressFill 0.6s ease;
+}
+
+.xpText {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        left: 0;
+        padding: 0 var(--space-4);
+    }
+
+    .stats {
+        gap: var(--space-3);
+    }
+
+    .xpBar,
+    .xpText {
+        display: none;
+    }
+
+    .sectionTitle {
+        font-size: var(--font-size-md);
+    }
+}

@@ -1,0 +1,251 @@
+.page {
+    animation: fadeIn 0.4s ease;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Profile Header */
+.profileHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-2xl);
+    margin-bottom: var(--space-6);
+}
+
+.avatarLarge {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-bg), var(--color-primary-bg-hover));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.profileInfo {
+    flex: 1;
+}
+
+.name {
+    font-size: var(--font-size-2xl);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.levelTitle {
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-top: var(--space-1);
+}
+
+.xpBarWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.xpBarLg {
+    flex: 1;
+    max-width: 250px;
+    height: 8px;
+    background: var(--bg-input);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.xpFillLg {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.6s ease;
+    animation: progressFill 0.8s ease;
+}
+
+.xpText {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+.joinDate {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    white-space: nowrap;
+}
+
+/* Stats */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-fast);
+}
+
+.statCard:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+.statValue {
+    font-size: var(--font-size-xl);
+    font-weight: 900;
+}
+
+.statLabel {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    font-weight: 600;
+}
+
+/* Sections */
+.section {
+    margin-bottom: var(--space-6);
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+}
+
+/* Heatmap */
+.heatmap {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    padding: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+}
+
+.heatmapCell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    min-width: 0;
+}
+
+.heatmapLegend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: var(--space-2);
+    justify-content: flex-end;
+    font-size: 10px;
+    color: var(--text-tertiary);
+}
+
+.heatmapLegend .heatmapCell {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+/* Achievements */
+.achievementGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+}
+
+.achievementCard {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    opacity: 0.45;
+    transition: all var(--transition-fast);
+}
+
+.unlocked {
+    opacity: 1;
+}
+
+.unlocked:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.achieveIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.unlocked .achieveIcon {
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+}
+
+.achieveInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.achieveTitle {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+}
+
+.achieveDesc {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+}
+
+.achieveXP {
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    color: var(--color-xp-dark);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .profileHeader {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .statsGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .achievementGrid {
+        grid-template-columns: 1fr;
+    }
+}
